@@ -1,6 +1,6 @@
 import 'dotenv/config';
 
-const isProduction = process.env.NODE_ENV === 'production';
+const isProduction = process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production';
 
 function requiredInProduction(name, fallback) {
   const value = process.env[name];
@@ -27,7 +27,7 @@ const geminiFallbackModels = (process.env.GEMINI_FALLBACK_MODELS || 'gemini-3.6-
   .filter(Boolean);
 
 export const env = {
-  nodeEnv: process.env.NODE_ENV || 'development',
+  nodeEnv: isProduction ? 'production' : process.env.NODE_ENV || 'development',
   isProduction,
   port: Number(process.env.PORT || 4000),
   databaseUrl: requiredInProduction('DATABASE_URL', ''),
