@@ -97,8 +97,8 @@ export default function Landing() {
       </div>
 
       <header className="relative z-20">
-        <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/">
+        <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6 lg:px-8">
+          <Link to="/" className="min-w-0">
             <Logo />
           </Link>
           <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex">
@@ -106,14 +106,15 @@ export default function Landing() {
             <a href="#como-funciona" className="transition hover:text-brand-600 dark:hover:text-brand-300">Como funciona</a>
             <a href="#biblioteca" className="transition hover:text-brand-600 dark:hover:text-brand-300">Base legal</a>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <ThemeToggle />
             <Button as={Link} to="/login" variant="ghost" size="sm" className="hidden sm:inline-flex">
               Ingresar
             </Button>
-            <Button as={Link} to="/register" size="sm">
-              Comenzar gratis
-              <ArrowRight className="h-4 w-4" />
+            <Button as={Link} to="/register" size="compact">
+              <span className="sm:hidden">Empezar</span>
+              <span className="hidden sm:inline">Comenzar gratis</span>
+              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </Button>
           </div>
         </div>

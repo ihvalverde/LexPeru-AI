@@ -4,17 +4,17 @@ import { cn } from '../lib/utils';
 
 export function Logo({ compact = false, className = '' }) {
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-800 via-brand-600 to-navy-950 shadow-glow">
+    <span className={cn('inline-flex items-center gap-2 sm:gap-2.5', className)}>
+      <span className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-800 via-brand-600 to-navy-950 shadow-glow sm:h-10 sm:w-10">
         <Scale className="h-5 w-5 text-white" strokeWidth={2.2} />
         <span className="absolute -right-2 -top-2 h-6 w-6 rounded-full bg-white/15 blur-md" />
       </span>
       {!compact && (
         <span className="leading-tight">
-          <span className="block text-[15px] font-bold tracking-tight text-slate-900 dark:text-white">
+          <span className="block text-[13px] font-bold tracking-tight text-slate-900 dark:text-white sm:text-[15px]">
             LexPeru <span className="text-brand-600 dark:text-brand-300">AI</span>
           </span>
-          <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
+          <span className="hidden text-[9px] font-medium uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500 min-[360px]:block sm:text-[10px]">
             Legal Intelligence
           </span>
         </span>
@@ -38,6 +38,7 @@ const buttonVariants = {
 };
 
 const buttonSizes = {
+  compact: 'h-9 gap-1.5 whitespace-nowrap px-3 text-xs sm:h-10 sm:gap-2 sm:px-4 sm:text-[13px]',
   sm: 'h-9 px-3.5 text-[13px]',
   md: 'h-11 px-5 text-sm',
   lg: 'h-12 px-6 text-[15px]',
