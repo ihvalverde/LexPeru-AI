@@ -37,17 +37,17 @@ import { Badge, Button, Card, EmptyState, Skeleton } from '../components/ui';
 
 function StatCard({ icon: Icon, label, value, hint, tone }) {
   return (
-    <Card className="p-4 sm:p-5">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{label}</p>
-          <p className="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+    <Card className="min-w-0 p-4 sm:p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-slate-400">{label}</p>
+          <p className="mt-1.5 text-2xl font-extrabold leading-none tracking-tight tabular-nums text-slate-900 dark:text-white">
             {value ?? 0}
           </p>
-          {hint && <p className="mt-1 text-[11px] text-slate-400">{hint}</p>}
+          {hint && <p className="mt-1 truncate text-[11px] text-slate-400">{hint}</p>}
         </div>
-        <span className={cn('grid h-10 w-10 place-items-center rounded-xl', tone)}>
-          <Icon className="h-5 w-5" />
+        <span className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-xl sm:h-10 sm:w-10', tone)}>
+          <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
         </span>
       </div>
     </Card>
@@ -94,32 +94,32 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="space-y-5">
+      <div className="w-full min-w-0 max-w-full space-y-5">
         <Skeleton className="h-24 w-full" />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid min-w-0 grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
           {[0, 1, 2, 3].map((item) => (
-            <Skeleton key={item} className="h-28 w-full" />
+            <Skeleton key={item} className="h-24 w-full sm:h-28" />
           ))}
         </div>
-        <div className="grid gap-4 lg:grid-cols-3">
-          <Skeleton className="h-72 w-full lg:col-span-2" />
-          <Skeleton className="h-72 w-full" />
+        <div className="grid min-w-0 grid-cols-1 items-stretch gap-3 sm:gap-4 lg:grid-cols-3">
+          <Skeleton className="h-64 w-full lg:col-span-2 lg:h-72" />
+          <Skeleton className="h-64 w-full lg:h-72" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-5">
+    <div className="w-full min-w-0 max-w-full space-y-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-300">
+        <div className="min-w-0">
+          <p className="text-[10px] font-semibold uppercase leading-4 tracking-[0.18em] text-brand-600 dark:text-brand-300 sm:text-[11px]">
             {today}
           </p>
-          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          <h1 className="mt-1 text-[22px] font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white sm:text-3xl">
             Hola, {firstName}
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm leading-snug text-slate-500 dark:text-slate-400">
             Este es el estado de tus casos y documentos legales.
           </p>
         </div>
@@ -129,7 +129,7 @@ export default function Dashboard() {
         </Button>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid min-w-0 grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         <StatCard
           icon={FolderOpen}
           label="Casos totales"
@@ -160,21 +160,21 @@ export default function Dashboard() {
         />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="p-5 lg:col-span-2">
-          <div className="flex items-start justify-between">
-            <div>
+      <div className="grid min-w-0 grid-cols-1 items-stretch gap-3 sm:gap-4 lg:grid-cols-3">
+        <Card className="min-w-0 overflow-hidden p-4 sm:p-5 lg:col-span-2">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
               <h2 className="text-[15px] font-semibold text-slate-900 dark:text-white">Actividad de casos</h2>
               <p className="mt-0.5 text-[11px] text-slate-400">Ultimos 6 meses</p>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-semibold text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-semibold text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300">
               <Sparkles className="h-3 w-3" /> IA activa
             </span>
           </div>
 
-          <div className="mt-4 h-56 w-full">
+          <div className="mt-4 h-48 w-full min-w-0 overflow-hidden sm:h-56">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={stats?.monthly || []} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
+              <AreaChart data={stats?.monthly || []} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="casesGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#2563EB" stopOpacity={0.42} />
@@ -184,19 +184,22 @@ export default function Dashboard() {
                 <CartesianGrid strokeDasharray="4 4" stroke={mode === 'dark' ? 'rgba(148,163,184,0.14)' : 'rgba(148,163,184,0.25)'} vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 11, fill: '#94A3B8' }}
+                  tick={{ fontSize: 10, fill: '#94A3B8' }}
                   axisLine={false}
                   tickLine={false}
+                  interval="preserveStartEnd"
+                  minTickGap={12}
                   dy={6}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fontSize: 11, fill: '#94A3B8' }}
+                  tick={{ fontSize: 10, fill: '#94A3B8' }}
                   axisLine={false}
                   tickLine={false}
-                  width={40}
+                  width={30}
                 />
                 <Tooltip
+                  wrapperStyle={{ maxWidth: '100%' }}
                   contentStyle={{
                     borderRadius: 12,
                     border: '1px solid rgba(148,163,184,0.25)',
@@ -221,13 +224,13 @@ export default function Dashboard() {
           </div>
         </Card>
 
-        <Card className="p-5">
-          <div className="flex items-start justify-between">
-            <div>
+        <Card className="min-w-0 p-4 sm:p-5">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
               <h2 className="text-[15px] font-semibold text-slate-900 dark:text-white">Proximos plazos</h2>
               <p className="mt-0.5 text-[11px] text-slate-400">Pasos con fecha estimada</p>
             </div>
-            <CalendarClock className="h-4 w-4 text-slate-400" />
+            <CalendarClock className="h-4 w-4 shrink-0 text-slate-400" />
           </div>
 
           <div className="mt-4 space-y-2.5">
@@ -239,12 +242,12 @@ export default function Dashboard() {
                   className="block rounded-xl border border-slate-200/70 bg-slate-50/70 p-3 transition hover:border-brand-300 hover:bg-white dark:border-white/5 dark:bg-white/[0.02] dark:hover:border-brand-500/40 dark:hover:bg-white/[0.05]"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">
+                    <span className="min-w-0 truncate text-[10px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-300">
                       {step.case.reference}
                     </span>
-                    <span className="text-[10px] font-medium text-slate-400">{formatDate(step.dueDate)}</span>
+                    <span className="shrink-0 text-[10px] font-medium text-slate-400">{formatDate(step.dueDate)}</span>
                   </div>
-                  <p className="mt-1 text-[12.5px] font-medium leading-snug text-slate-800 dark:text-slate-100">
+                  <p className="mt-1 break-words text-[12.5px] font-medium leading-snug text-slate-800 dark:text-slate-100">
                     {truncateText(step.title, 60)}
                   </p>
                   <p className="mt-0.5 truncate text-[10.5px] text-slate-400">{step.authority || 'Autoridad por definir'}</p>
@@ -269,16 +272,16 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <div className="flex items-center justify-between border-b border-slate-200/70 px-5 py-4 dark:border-white/5">
-            <div>
+      <div className="grid min-w-0 grid-cols-1 items-stretch gap-3 sm:gap-4 lg:grid-cols-3">
+        <Card className="min-w-0 lg:col-span-2">
+          <div className="flex items-center justify-between gap-2 border-b border-slate-200/70 px-4 py-4 dark:border-white/5 sm:px-5">
+            <div className="min-w-0">
               <h2 className="text-[15px] font-semibold text-slate-900 dark:text-white">Casos recientes</h2>
               <p className="mt-0.5 text-[11px] text-slate-400">Tus ultimos análisis legales</p>
             </div>
             <Link
               to="/app/nuevo"
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-600 transition hover:text-brand-700 dark:text-brand-300"
+              className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-brand-600 transition hover:text-brand-700 dark:text-brand-300"
             >
               Nuevo caso <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
@@ -293,7 +296,7 @@ export default function Dashboard() {
                   <Link
                     key={legalCase.id}
                     to={`/app/casos/${legalCase.id}`}
-                    className="group flex items-center gap-3 px-5 py-3.5 transition hover:bg-slate-50 dark:hover:bg-white/[0.03]"
+                    className="group flex min-w-0 items-center gap-2 px-4 py-3 transition hover:bg-slate-50 dark:hover:bg-white/[0.03] sm:gap-3 sm:px-5 sm:py-3.5"
                   >
                     <span
                       className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-[10px] font-bold text-white"
@@ -305,12 +308,12 @@ export default function Dashboard() {
                       <p className="truncate text-[13px] font-semibold text-slate-800 group-hover:text-brand-700 dark:text-slate-100 dark:group-hover:text-brand-200">
                         {legalCase.title}
                       </p>
-                      <p className="mt-0.5 text-[10.5px] text-slate-400">
+                      <p className="mt-0.5 truncate text-[10.5px] text-slate-400">
                         {legalCase.reference} · {area.label} · {timeAgo(legalCase.createdAt)}
                       </p>
                     </div>
-                    <Badge className={status.className}>{status.label}</Badge>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 transition group-hover:text-brand-500 dark:text-slate-600" />
+                    <Badge className={cn('shrink-0', status.className)}>{status.label}</Badge>
+                    <ChevronRight className="hidden h-4 w-4 shrink-0 text-slate-300 transition group-hover:text-brand-500 dark:text-slate-600 min-[390px]:block" />
                   </Link>
                 );
               })}
@@ -329,22 +332,22 @@ export default function Dashboard() {
           )}
         </Card>
 
-        <Card className="p-5">
-          <div className="flex items-start justify-between">
-            <div>
+        <Card className="min-w-0 p-4 sm:p-5">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
               <h2 className="text-[15px] font-semibold text-slate-900 dark:text-white">Distribución por área</h2>
               <p className="mt-0.5 text-[11px] text-slate-400">Tus casos por materia</p>
             </div>
-            <FolderOpen className="h-4 w-4 text-slate-400" />
+            <FolderOpen className="h-4 w-4 shrink-0 text-slate-400" />
           </div>
 
           {areas.length ? (
             <div className="mt-4 space-y-3.5">
               {areas.map((item) => (
                 <div key={item.area}>
-                  <div className="flex items-center justify-between text-[11.5px]">
-                    <span className="font-medium text-slate-600 dark:text-slate-300">{item.label}</span>
-                    <span className="font-semibold text-slate-500 dark:text-slate-400">{item.count}</span>
+                  <div className="flex items-center justify-between gap-2 text-[11.5px]">
+                    <span className="min-w-0 truncate font-medium text-slate-600 dark:text-slate-300">{item.label}</span>
+                    <span className="shrink-0 font-semibold tabular-nums text-slate-500 dark:text-slate-400">{item.count}</span>
                   </div>
                   <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/5">
                     <div
