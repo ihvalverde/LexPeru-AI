@@ -150,7 +150,7 @@ npm run dev
 | `GEMINI_FALLBACK_MODELS` | No | Default: `gemini-3.6-flash,gemini-3.5-flash-lite`. |
 | `AI_TIMEOUT_MS` | No | Timeout de Gemini. Default: `45000`. |
 | `CLIENT_URL` | Sí en producción | Origen permitido por CORS y cookies. |
-| `NODE_ENV` | No en Vercel | Vercel expone `VERCEL_ENV=production`; el servidor lo detecta automáticamente. |
+| `NODE_ENV` | Recomendado en producción | Activa validaciones estrictas; también se detecta `VERCEL_ENV=production`. |
 | `SEED_DEMO_USER` | No | `true` crea el usuario demo **solo en local**. |
 | `DEMO_PASSWORD` | No | Password opcional para el usuario demo local. |
 | `VITE_API_URL` | No | Solo si el frontend consume una API externa; en Vercel usa `/api`. |
@@ -246,10 +246,11 @@ REFRESH_TOKEN_DAYS=7
 GEMINI_API_KEY
 GEMINI_MODEL=gemini-3.8-flash
 GEMINI_FALLBACK_MODELS=gemini-3.6-flash,gemini-3.5-flash-lite
+NODE_ENV=production
 CLIENT_URL=https://TU-DOMINIO.vercel.app
 ```
 
-> No agregues `NODE_ENV=production` en Vercel: hace que `npm install` omita dependencias de build como Vite. La app ya interpreta `VERCEL_ENV=production`.
+> Las herramientas de build están en `dependencies` para que `npm install` las instale aunque `NODE_ENV=production`. La app también interpreta `VERCEL_ENV=production`.
 
 4. Despliega. El build ejecuta `prisma generate` y compila `client/dist`.
 5. Si la base está vacía, ejecuta desde tu máquina apuntando a la BD de producción:

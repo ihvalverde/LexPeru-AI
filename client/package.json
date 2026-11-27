@@ -16,9 +16,7 @@
     "react-hot-toast": "^2.4.1",
     "react-router-dom": "^7.18.5",
     "recharts": "^2.13.3",
-    "zustand": "^4.5.5"
-  },
-  "devDependencies": {
+    "zustand": "^4.5.5",
     "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
