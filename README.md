@@ -234,6 +234,7 @@ Todas las rutas excepto `health`, `legal` y `auth` requieren sesión.
 
 1. Importa este repositorio en Vercel: **Add New → Project → Import**.
 2. Deja la configuración detectada desde `vercel.json`.
+   > En **Project Settings → Root Directory** debe quedar en la raíz del repositorio, no en `client`. Si Vercel detecta `client` como raíz, `npm run prisma:generate` se ejecuta en el workspace equivocado y el build falla.
 3. Agrega estas **Environment Variables**:
 
 ```text
